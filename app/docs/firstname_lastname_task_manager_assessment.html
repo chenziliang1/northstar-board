@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Northstar Board Assessment</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="deliverable.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Northstar Board Assessment</h1>
+</header>
+<h1 id="firstname_lastname_task_manager_assessment">firstname_lastname_task_manager_assessment</h1>
+<blockquote>
+<p>Replace the filename and the two placeholder links before final submission.</p>
+</blockquote>
+<h2 id="solution-overview">Solution overview</h2>
+<p>Northstar Board is a polished Kanban-style task manager designed for guest users. The app automatically creates an anonymous user session with Supabase Auth, scopes all data to the current guest user, and presents work across four default columns: To Do, In Progress, In Review, and Done.</p>
+<p>The product direction was intentionally closer to Linear and Asana than a generic to-do list. I focused on a warm editorial layout, stronger typography, tactile cards, and clear status hierarchy so the experience feels like a real product rather than a coding exercise.</p>
+<h2 id="design-decisions">Design decisions</h2>
+<ul>
+<li>Used a premium, glassy editorial layout with a soft warm background instead of a plain dashboard shell.</li>
+<li>Treated the summary, filters, team roster, and label creation as first-class tools rather than hiding them.</li>
+<li>Kept the board horizontally scrollable on smaller screens so each column still has enough width to feel usable.</li>
+<li>Made task cards compact but informative by surfacing priority, due date urgency, labels, assignees, and comment count directly on the card.</li>
+<li>Used a right-side detail drawer so tasks can be edited without losing the board context.</li>
+</ul>
+<h2 id="core-requirements-completed">Core requirements completed</h2>
+<ul>
+<li>Kanban board with default columns: To Do, In Progress, In Review, Done</li>
+<li>Drag-and-drop task movement between columns</li>
+<li>Task creation with title, description, priority, due date, assignees, and labels</li>
+<li>Clear loading and error states</li>
+<li>Anonymous guest account support through Supabase Auth</li>
+<li>Row Level Security so each guest only sees their own data</li>
+<li>Supabase-backed persistence for tasks and related entities</li>
+<li>Real Supabase project connected and verified locally</li>
+</ul>
+<h2 id="advanced-features-completed">Advanced features completed</h2>
+<ul>
+<li>Team members and assignees</li>
+<li>Task comments</li>
+<li>Task activity log</li>
+<li>Labels and tags</li>
+<li>Due date urgency indicators</li>
+<li>Search and filtering</li>
+<li>Board summary stats</li>
+</ul>
+<h2 id="live-app">Live app</h2>
+<ul>
+<li>Live URL: <code>ADD_DEPLOYED_URL_HERE</code></li>
+</ul>
+<h2 id="github-repository">GitHub repository</h2>
+<ul>
+<li>Repository URL: <code>ADD_REPOSITORY_URL_HERE</code></li>
+</ul>
+<h2 id="database-schema">Database schema</h2>
+<p>The full SQL schema is included in <a href="../supabase/schema.sql"><code>supabase/schema.sql</code></a>.</p>
+<p>High-level tables:</p>
+<ul>
+<li><code>tasks</code></li>
+<li><code>team_members</code></li>
+<li><code>labels</code></li>
+<li><code>task_assignees</code></li>
+<li><code>task_labels</code></li>
+<li><code>task_comments</code></li>
+<li><code>task_activity</code></li>
+</ul>
+<p>All tables have RLS enabled and are scoped by <code>user_id = auth.uid()</code>.</p>
+<p>Supabase setup completed for this project:</p>
+<ul>
+<li>Anonymous sign-in enabled</li>
+<li>Public anon key used in the frontend only</li>
+<li>Schema executed successfully in the linked Supabase project</li>
+</ul>
+<h2 id="local-setup-instructions">Local setup instructions</h2>
+<ol type="1">
+<li>Copy <code>.env.example</code> to <code>.env</code></li>
+<li>Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code></li>
+<li>Enable anonymous auth in Supabase</li>
+<li>Run <code>supabase/schema.sql</code></li>
+<li>Install dependencies with <code>npm install</code></li>
+<li>Start with <code>npm run dev</code></li>
+<li>If Node is not installed globally, use <code>.\run-dev.ps1</code></li>
+</ol>
+<h2 id="security-notes">Security notes</h2>
+<ul>
+<li>The frontend uses only the public Supabase anon key</li>
+<li>The service role key is never required in the client</li>
+<li>RLS is enabled across all user-owned tables</li>
+<li>Guest data is isolated by <code>user_id</code></li>
+</ul>
+<h2 id="tradeoffs">Tradeoffs</h2>
+<ul>
+<li>I used direct frontend-to-Supabase calls instead of adding a separate backend API to keep the architecture lean and shipping-focused for the timebox.</li>
+<li>Drag-and-drop prioritizes reliable status movement over persisted card ordering within the same column.</li>
+<li>Demo mode was added so the interface can still be reviewed without secrets, but the final assessment deployment should point to a real Supabase project.</li>
+</ul>
+<h2 id="what-i-would-improve-with-more-time">What I would improve with more time</h2>
+<ul>
+<li>Persist manual card ordering within a column</li>
+<li>Add richer member avatars and upload support</li>
+<li>Add task deletion, archiving, and confirmation flows</li>
+<li>Add optimistic syncing for comments and task edits</li>
+<li>Split the bundle further with route- or component-level code splitting</li>
+</ul>
+<h2 id="verification-summary">Verification summary</h2>
+<ul>
+<li>Local development run completed successfully</li>
+<li>Production build completed successfully</li>
+<li>Lint completed successfully</li>
+<li>Supabase live mode confirmed after schema setup and auth configuration</li>
+</ul>
+</body>
+</html>
